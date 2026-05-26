@@ -42,6 +42,17 @@ jobs:
           name: sweep-plugin-release-${{ steps.get_version.outputs.VERSION }}
           path: build/distributions/*.zip
 
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/distributions/*.zip
+          name: Release ${{ steps.get_version.outputs.VERSION }}
+          tag_name: v${{ steps.get_version.outputs.VERSION }}
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Publish to JetBrains Marketplace
         if: env.PUBLISH_TOKEN != ''
         run: ./gradlew publishPlugin
